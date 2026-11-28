@@ -240,6 +240,13 @@
    `(markdown-header-face-3                 ((t (:inherit 'markdown-header-face :foreground ,catgirl-orange :height 1.5))))
    `(markdown-header-face-4                 ((t (:inherit 'markdown-header-face :foreground ,catgirl-teal :height 1.3))))
 
+   `(markdown-ts-heading-1                  ((t (:inherit 'markdown-header-face-1))))
+   `(markdown-ts-heading-2                  ((t (:inherit 'markdown-header-face-2))))
+   `(markdown-ts-heading-3                  ((t (:inherit 'markdown-header-face-3))))
+   `(markdown-ts-heading-4                  ((t (:inherit 'markdown-header-face-4))))
+   `(markdown-ts-heading-5                  ((t (:inherit 'markdown-header-face-5))))
+   `(markdown-ts-heading-6                  ((t (:inherit 'markdown-header-face-6))))
+
    ;; org-mode
    `(org-level-1                            ((t (:foreground ,catgirl-pink))))
    `(org-level-2                            ((t (:foreground ,catgirl-purple))))
