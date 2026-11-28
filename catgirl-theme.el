@@ -163,7 +163,9 @@
                                                     :color ,catgirl-comment-grey
                                                     :style nil
                                                 )
-                                            ))))
+                                                ))))
+   ;; TODO: untested. Where does this appear?
+   `(mode-line-emphasis                     ((t (:weight bold :underline t :color ,catgirl-red))))
    ;; web-mode
    `(web-mode-html-tag-face                         ((t (:foreground ,catgirl-purple))))
 
@@ -172,19 +174,6 @@
    `(evil-ex-lazy-highlight                         ((t (:inherit lazy-highlight))))
    `(evil-ex-substitute-matches                     ((t (:foreground ,catgirl-red :strike-through t))))
    `(evil-ex-substitute-replacement                 ((t (:foreground ,catgirl-green :underline t))))
-
-   ;; doom-modeline
-   `(doom-modeline-buffer-path              ((t (:foreground ,catgirl-pink-light))))
-   `(doom-modeline-project-dir              ((t (:foreground ,catgirl-purple-dull :weight bold))))
-   `(doom-modeline-buffer-file              ((t (:foreground ,catgirl-pink-light))))
-   `(doom-modeline-buffer-major-mode        ((t (:foreground ,catgirl-pink-light))))
-   ;; Not happy about this, but doom-modeline-info is used for the success status, so this is necessary
-   ;; for LSP diagnostics to
-   `(doom-modeline-info                     ((t (:foreground ,catgirl-dark-teal :weight bold))))
-   `(doom-modeline-success                  ((t (:foreground ,catgirl-positive :weight bold))))
-   ;; 4.2 contrast; not great, but it isn't critical info either, so it works. The bold should help compensate
-   `(doom-modeline-warning                  ((t (:foreground ,catgirl-orange :weight bold))))
-   `(doom-modeline-error                    ((t (:foreground ,catgirl-dark-red :weight bold))))
 
    ;; flymake
    `(flymake-info                           ((t (:underline (:style wave :color ,catgirl-teal)))))
@@ -199,6 +188,15 @@
    `(corfu-annotations                      ((t (:inherit 'font-lock-comment-face))))
    `(corfu-deprecated                       ((t (:strike-through t))))
 
+   ;; company mode
+   `(company-scrollbar-bg                   ((t (:background ,catgirl-purple-light))))
+   `(company-scrollbar-fg                   ((t (:background ,catgirl-purple-light))))
+   `(company-echo-common                    ((t (:foreground ,catgirl-blue :weight bold))))
+   `(company-preview-common                 ((t (:foreground ,catgirl-blue :weight bold))))
+   `(company-tooltip-common                 ((t (:foreground ,catgirl-blue :weight bold))))
+   `(company-tooltip-common-selection       ((t (:foreground ,catgirl-blue :weight bold))))
+   `(company-preview                        ((t (:weight bold :italic t :background ,catgirl-purple-dull))))
+
    ;; orderless
    ;; TODO: there's several places with progressions like this that should be unified. Markdown headers also have a
    ;; progression chain
@@ -208,8 +206,8 @@
    `(orderless-match-face-3                 ((t (:weight bold :foreground ,catgirl-orange))))
 
    ;; hl-line
-   `(hl-line-face                           ((t (:background ,catgirl-grey)) (t :weight bold)))
-   `(hl-line                                ((t (:background ,catgirl-grey)) (t :weight bold)))
+   `(hl-line-face                           ((t (:background ,catgirl-grey))))
+   `(hl-line                                ((t (:background ,catgirl-grey))))
 
    ;; ido
    `(ido-first-match                        ((t (:foreground ,catgirl-purple :background ,catgirl-teal :weight bold))))
@@ -221,7 +219,7 @@
    `(fill-column-indicator                  ((t (:foreground ,catgirl-pink))))
 
    ;; isearch
-   `(isearch                                ((t (:foreground ,catgirl-purple-dull :weight bold :background ,catgirl-abswhite))))
+   `(isearch                                ((t (:background ,catgirl-pink-light :weight bold))))
    `(isearch-fail                           ((t (:foreground ,catgirl-red :background ,catgirl-white))))
    `(lazy-highlight                         ((t (:foreground ,catgirl-black :weight bold :background ,catgirl-attention))))
 
@@ -231,9 +229,9 @@
 
    ;; markdown
    `(markdown-header-face                   ((t (:foreground ,catgirl-teal :weight bold))))
-   `(markdown-language-keyword-face         ((t (:inherit 'fixed-pitch :foreground ,catgirl-purple :weight bold))))
-   `(markdown-inline-code-face              ((t (:inherit 'fixed-pitch :foreground ,catgirl-green-light :background ,catgirl-grey))))
-   `(markdown-code-face                     ((t (:inherit 'fixed-pitch :foreground ,catgirl-green-light :background ,catgirl-grey :extend t))))
+   `(markdown-language-keyword-face         ((t (:foreground ,catgirl-purple :weight bold))))
+   `(markdown-inline-code-face              ((t (:foreground ,catgirl-green-light :background ,catgirl-grey))))
+   `(markdown-code-face                     ((t (:foreground ,catgirl-green-light :background ,catgirl-grey :extend t))))
    `(markdown-link-url                      ((t (:inherit 'link))))
    `(markdown-header-face-1                 ((t (:inherit 'markdown-header-face :foreground ,catgirl-pink :height 2.0))))
    `(markdown-header-face-2                 ((t (:inherit 'markdown-header-face :foreground ,catgirl-purple :height 1.7))))
@@ -246,6 +244,10 @@
    `(markdown-ts-heading-4                  ((t (:inherit 'markdown-header-face-4))))
    `(markdown-ts-heading-5                  ((t (:inherit 'markdown-header-face-5))))
    `(markdown-ts-heading-6                  ((t (:inherit 'markdown-header-face-6))))
+   `(markdown-ts-language-keyword           ((t (:inherit 'markdown-language-keyword-face))))
+   `(markdown-ts-code-block                 ((t (:background ,catgirl-grey))))
+   `(markdown-ts-code-span                  ((t (:inherit 'markdown-inline-code-face))))
+   `(markdown-ts-delimiter                  ((t (:inherit markdown-ts-code-span))))
 
    ;; org-mode
    `(org-level-1                            ((t (:foreground ,catgirl-pink))))
